@@ -1,0 +1,57 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001c6cdc05960 .scope module, "tb_two_way_switch" "tb_two_way_switch" 2 4;
+ .timescale -9 -12;
+v000001c6cd95ef20_0 .net "light", 0 0, L_000001c6cdbd3170;  1 drivers
+v000001c6cdc05c80_0 .var "sw1", 0 0;
+v000001c6cdc05d20_0 .var "sw2", 0 0;
+S_000001c6cdc05af0 .scope module, "uut" "two_way_switch" 2 10, 3 2 0, S_000001c6cdc05960;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "sw1";
+    .port_info 1 /INPUT 1 "sw2";
+    .port_info 2 /OUTPUT 1 "light";
+L_000001c6cdbd3170 .functor XOR 1, v000001c6cdc05c80_0, v000001c6cdc05d20_0, C4<0>, C4<0>;
+v000001c6cdc04e80_0 .net "light", 0 0, L_000001c6cdbd3170;  alias, 1 drivers
+v000001c6cdbd2ef0_0 .net "sw1", 0 0, v000001c6cdc05c80_0;  1 drivers
+v000001c6cdbd3390_0 .net "sw2", 0 0, v000001c6cdc05d20_0;  1 drivers
+    .scope S_000001c6cdc05960;
+T_0 ;
+    %vpi_call 2 17 "$dumpfile", "switch_wave.vcd" {0 0 0};
+    %vpi_call 2 18 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001c6cdc05960 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001c6cdc05c80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001c6cdc05d20_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001c6cdc05c80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001c6cdc05d20_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001c6cdc05c80_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001c6cdc05d20_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001c6cdc05c80_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001c6cdc05d20_0, 0, 1;
+    %delay 10000, 0;
+    %delay 10000, 0;
+    %vpi_call 2 26 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_two_way_switch.v";
+    "two_way_switch.v";
