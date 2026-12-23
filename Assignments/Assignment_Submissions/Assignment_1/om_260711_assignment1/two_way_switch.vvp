@@ -1,0 +1,61 @@
+#! /nix/store/49sr1m6qw81ja2hzlva163qlvj5vqmnq-iverilog-12.0/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/nix/store/49sr1m6qw81ja2hzlva163qlvj5vqmnq-iverilog-12.0/lib/ivl/system.vpi";
+:vpi_module "/nix/store/49sr1m6qw81ja2hzlva163qlvj5vqmnq-iverilog-12.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/nix/store/49sr1m6qw81ja2hzlva163qlvj5vqmnq-iverilog-12.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/nix/store/49sr1m6qw81ja2hzlva163qlvj5vqmnq-iverilog-12.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/nix/store/49sr1m6qw81ja2hzlva163qlvj5vqmnq-iverilog-12.0/lib/ivl/va_math.vpi";
+S_0x62ac6908af30 .scope module, "tb_two_way_switch" "tb_two_way_switch" 2 3;
+ .timescale -9 -12;
+v0x62ac690c2580_0 .net "light", 0 0, L_0x62ac690c27c0;  1 drivers
+v0x62ac690c2620_0 .var "sw1", 0 0;
+v0x62ac690c26c0_0 .var "sw2", 0 0;
+S_0x62ac6908b0c0 .scope module, "uut" "two_way_switch" 2 8, 3 1 0, S_0x62ac6908af30;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "sw1";
+    .port_info 1 /INPUT 1 "sw2";
+    .port_info 2 /OUTPUT 1 "light";
+L_0x62ac690c27c0 .functor XOR 1, v0x62ac690c2620_0, v0x62ac690c26c0_0, C4<0>, C4<0>;
+v0x62ac69075250_0 .net "light", 0 0, L_0x62ac690c27c0;  alias, 1 drivers
+v0x62ac690c23a0_0 .net "sw1", 0 0, v0x62ac690c2620_0;  1 drivers
+v0x62ac690c2460_0 .net "sw2", 0 0, v0x62ac690c26c0_0;  1 drivers
+    .scope S_0x62ac6908af30;
+T_0 ;
+    %vpi_call 2 11 "$dumpfile", "two_way_switch.vcd" {0 0 0};
+    %vpi_call 2 12 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x62ac6908af30 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x62ac690c2620_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x62ac690c26c0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x62ac690c2620_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x62ac690c26c0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x62ac690c2620_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x62ac690c26c0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x62ac690c2620_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x62ac690c26c0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 18 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0x62ac6908af30;
+T_1 ;
+    %vpi_call 2 22 "$monitor", "time=%0t sw1=%b sw2=%b light=%b", $time, v0x62ac690c2620_0, v0x62ac690c26c0_0, v0x62ac690c2580_0 {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_two_way_switch.v";
+    "two_way_switch.v";
