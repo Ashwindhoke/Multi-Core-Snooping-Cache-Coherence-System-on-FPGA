@@ -26,10 +26,33 @@ module counter_tb;
         en=1'b1; rst=1'b0; #10;
         en=1'b0; rst=1'b0; #10;
         en=1'b1; rst=1'b0; #10;
-        en=1'b1; rst=1'b1; #10;
+        en=1'b1; rst=1'b0; #10;
         en=1'b0; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
+        en=1'b1; rst=1'b0; #10;
         
-
         #10;$finish;
     end
 endmodule
