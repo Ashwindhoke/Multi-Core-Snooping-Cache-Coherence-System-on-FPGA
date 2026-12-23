@@ -29,6 +29,11 @@ module tb_counter4;
         rst = 1'b1;            #30;
         rst = 1'b0;            #30;
 
+
+        //flipping check
+        rst=1'b0; en=1'b1;
+        #160;
+
         $finish;
     end
 endmodule
