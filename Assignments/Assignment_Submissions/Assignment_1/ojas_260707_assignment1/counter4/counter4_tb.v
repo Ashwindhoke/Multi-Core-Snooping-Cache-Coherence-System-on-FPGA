@@ -27,27 +27,26 @@ module tb_counter4;
         $monitor("Time=%0t | rst=%b en=%b | q=%2d (%b)", $time, rst, en, q, q);
 
         // 1. Start disabled
-        rst = 0;
+        rst = 1;
         en  = 0;
         #20;
 
-        // 2. Enable counting (watch it count up and wrap 15 -> 0)
+        //stop first reset
+        rst = 0;
+
+        // 2. Enable counting 
         en = 1;
         #180;
 
-        // 3. Pause counting (q should hold its value)
         en = 0;
         #20;
 
-        // 4. Assert rst while en=0 (stays at current value because rst is inside if(en))
         rst = 1;
         #20;
 
-        // 5. Assert en=1 while rst=1 (now q resets to 0)
         en = 1;
         #20;
 
-        // 6. Release rst and let it count a bit more
         rst = 0;
         #40;
 
