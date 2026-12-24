@@ -1,4 +1,4 @@
-`timescale 1ns/1ps;
+`timescale 1ns/1ps
 module tb_count4;
     reg clk = 0;
     reg rst,en;
