@@ -5,12 +5,10 @@ module counter4(
 	output reg [3:0] q
 );
 	always @(posedge clk) begin
-		if (~en) begin 
-
-		end else if (rst) begin
-			q <= 0;
-		end else begin
-			q <= q + 1;
+		if (rst) begin 
+			q <= 4'h0;
+		end else if (en) begin
+			q <= q + 4'h1;
 		end
 	end
 
